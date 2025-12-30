@@ -20,7 +20,8 @@ import com.oveapp.view.components.CommonTopBar
 
 @Composable
 fun ProfileRoute(
-    viewModel: ProfileViewModel
+    viewModel: ProfileViewModel,
+    onNavigateToSettings: () -> Unit
 ) {
     val context = LocalContext.current
 
@@ -37,7 +38,8 @@ fun ProfileRoute(
     ) { state ->
         ProfileScreen(
             state = state,
-            onEditClick = { viewModel.onEditProfileClick() }
+            onEditClick = { viewModel.onEditProfileClick() } ,
+            onSettingsClick = onNavigateToSettings // 2. 传递回调给 UI
         )
     }
 }
@@ -45,14 +47,15 @@ fun ProfileRoute(
 @Composable
 private fun ProfileScreen(
     state: ProfileUiState,
-    onEditClick: () -> Unit
+    onEditClick: () -> Unit,
+    onSettingsClick: () -> Unit
 ) {
     AppScaffold(
         topBar = { CommonTopBar(
             title = null,
             showBack = false,
             actions = {
-                IconButton(onClick = {/*打开设置*/}) {
+                IconButton(onClick = onSettingsClick) {
                     Icon(painter = painterResource(id = R.drawable.ic_settings),
                         contentDescription = "settings"
                         )
